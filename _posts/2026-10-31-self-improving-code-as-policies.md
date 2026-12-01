@@ -59,13 +59,13 @@ I use two existing benchmarks with different demands on coordination, [Overcooke
 
 Each Overcooked run has a budget of ten rounds, numbered 0 to 9. Overcooked is deterministic, so training and evaluation both use seed 0. In each football round, the agent runs its policy on a fresh batch of 25 to 100 random training seeds, choosing the batch size itself, and no seed is reused. Reported football scores come from 100 fresh evaluation seeds.
 
-I compare the self-evolved controllers with reported reinforcement-learning results: PPO self-play from [Gessler et al. (2025)](https://arxiv.org/abs/2503.17821) on Overcooked, and IPPO and MAPPO from [Song et al. (2023)](https://arxiv.org/abs/2309.12951) on Google Research Football.
+I compare the self-evolved controllers with reported reinforcement-learning results: PPO self-play from [Gessler et al. (2025)](https://arxiv.org/abs/2503.17821) on Overcooked, and IPPO and MAPPO from [Song et al. (2023)](https://arxiv.org/abs/2309.12951) on Google Research Football. On Overcooked I also compare with [MATCHA](https://arxiv.org/abs/2611.40255), a model-based multi-agent RL method I contributed to, using its returns after one million training transitions (Figure 6 of the paper).
 
 ## Results and Analysis
 
 ### Under deterministic dynamics: Overcooked
 
-Both language models exceed the published PPO self-play mean on four layouts and tie it on Cramped Room (260 vs. 259). The performance gap peaks on Counter Circuit. PPO self-play achieves 163, GPT 6.1 Sol reaches 240, and Fable 5 achieves 300.
+Both language models exceed the published PPO self-play mean on four layouts and tie it on Cramped Room (260 vs. 259). The performance gap peaks on Counter Circuit. PPO self-play achieves 163, GPT 6.1 Sol reaches 240, and Fable 5 achieves 300. Against MATCHA at one million transitions (about 238, 499, 305, 240, and 20 on the five layouts, read from its training curves), both models are higher on Cramped Room, Forced Coordination, and Counter Circuit and roughly level on Asymmetric Advantages and Coordination Ring. The five-layout average is 336 for Fable 5 and 324 for GPT 6.1 Sol, versus about 260 for MATCHA.
 
 <figure style="margin: 2rem 0; max-width: 100%;">
   <img src="{{ '/assets/img/research/overcooked-rsi-ten-rounds.png' | relative_url }}?v=20261031-final" alt="Best observed return by round on five Overcooked layouts for GPT 6.1 Sol and Fable 5, with published PPO self-play means as dashed reference lines." style="display: block; width: 100%; height: auto;">
